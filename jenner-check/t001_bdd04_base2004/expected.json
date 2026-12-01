@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T10:51:50.403268Z",
+  "_captured_run_id": "r_9a7647127460402593855faddb76211f",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set MK.BASE04 has 4 observations and 57 variables.",
+    "NOTE: \"./base04.csv\" file was successfully created.",
+    "NOTE: There were 4 observations read from the data set MK.ENT04."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": []
+  }
+}
