@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_bdd04_base2004",
+  "source_file": "BDD04.sas",
+  "source_blob_sha": "f0cc76f0c038bee9e7c3e82932f0c5efe8354f85",
+  "source_commit": "12d81654ec7960baa800b03c39d807be8b47415f",
+  "notes": "Builds the 2004 firm-level base from DADS firm and job tables; the restricted extracts are replaced by small stand-in tables, the export path is made relative; all analysis steps unchanged."
+}

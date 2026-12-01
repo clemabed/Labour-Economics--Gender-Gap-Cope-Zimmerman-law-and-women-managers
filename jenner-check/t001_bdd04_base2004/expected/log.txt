@@ -1,0 +1,1133 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          libname mk; /* scratch library holding the stand-in tables */
+WARNING: Libref MK is not assigned.
+4          options user=mk; /* keep the many intermediate tables out of the returned output */
+NOTE: Option USER changed to mk.
+5          /* Stand-in tables for the restricted DADS extracts the script reads */
+6          data mk.mock_ent04;
+7            length A6 $2 APEN $5 REG_SIEGE $2;
+8            input SIREN A6 $ APEN $ EFF_MOY EFF_MOY_1 TR_CA TR_CA_1 REG_SIEGE $ DAT_CREA;
+9            datalines;
+15         ;
+16         run;
+NOTE: DATA MK.MOCK_ENT04
+
+NOTE: a library was created by implicit reference at ./mk.
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set MK.MOCK_ENT04 has 5 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         data mk.mock_post_base;
+19           length SEXE $1 PCS PCS_1 $4 CPFD $1;
+20           input IDENT_S A6 $ AGE SEXE $ SIREN PCS $ PCS_1 $ S_BRUT S_BRUT_1 CPFD $ NBHEUR;
+21           datalines;
+34         ;
+35         run;
+NOTE: DATA MK.MOCK_POST_BASE
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set MK.MOCK_POST_BASE has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+36
+37         %macro mk(list);
+38           %local i n;
+39           %let n = %sysfunc(countw(&list));
+40           %do i = 1 %to &n;
+41             %let t = %scan(&list, &i);
+42             data mk.mock_&t; set mk.mock_post_base; run;
+43           %end;
+44         %mend;
+45         %mk(post1104 post2104 post2204 post2304 post2404 post2504 post2604 post3104 post4104 post4204 post4304 post5204 post5304 post5404 post7204 post7304 post7404 post8204 post8304 post9104 post9304 post9404 post9704 post9904 )
+NOTE: DATA MK.MOCK_POST1104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST1104 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST2104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST2104 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST2204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST2204 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST2304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST2304 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST2404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST2404 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST2504
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST2504 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST2604
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST2604 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST3104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST3104 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST4104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST4104 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST4204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST4204 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST4304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST4304 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST5204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST5204 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST5304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST5304 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST5404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST5404 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST7204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST7204 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST7304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST7304 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST7404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST7404 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST8204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST8204 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST8304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST8304 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST9104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST9104 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST9304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST9304 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST9404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST9404 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST9704
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST9704 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA MK.MOCK_POST9904
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST_BASE.
+NOTE: The data set MK.MOCK_POST9904 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+46         /* CREATION DATABASE 2004 */
+47
+48         /* Import database "Entreprise" 2004 */
+49
+50         data ent04 (keep = A6 APEN EFF_MOY EFF_MOY_1 SIREN TR_CA TR_CA_1 REG_SIEGE DAT_CREA);
+51         set mk.mock_ent04;
+52         if cmiss(of SIREN TR_CA) then delete;
+53         run;
+NOTE: DATA MK.ENT04
+
+
+NOTE: There were 5 observations read from the data set MK.MOCK_ENT04.
+NOTE: The data set MK.ENT04 has 4 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+54
+55         /* Import database "Postes" 2004 */
+56
+57         data post1104 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+58         set mk.mock_post1104;
+59         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+60         run;
+NOTE: DATA MK.POST1104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST1104.
+NOTE: The data set MK.POST1104 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+61
+62         data post2104 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+63         set mk.mock_post2104;
+64         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+65         run;
+NOTE: DATA MK.POST2104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST2104.
+NOTE: The data set MK.POST2104 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67         data post2204 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+68         set mk.mock_post2204;
+69         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+70         run;
+NOTE: DATA MK.POST2204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST2204.
+NOTE: The data set MK.POST2204 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+71
+72         data post2304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+73         set mk.mock_post2304;
+74         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+75         run;
+NOTE: DATA MK.POST2304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST2304.
+NOTE: The data set MK.POST2304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+76
+77         data post2404 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+78         set mk.mock_post2404;
+79         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+80         run;
+NOTE: DATA MK.POST2404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST2404.
+NOTE: The data set MK.POST2404 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+81
+82         data post2504 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+83         set mk.mock_post2504;
+84         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+85         run;
+NOTE: DATA MK.POST2504
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST2504.
+NOTE: The data set MK.POST2504 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87         data post2604 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+88         set mk.mock_post2604;
+89         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+90         run;
+NOTE: DATA MK.POST2604
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST2604.
+NOTE: The data set MK.POST2604 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+91
+92         data post3104 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+93         set mk.mock_post3104;
+94         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+95         run;
+NOTE: DATA MK.POST3104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST3104.
+NOTE: The data set MK.POST3104 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         data post4104 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+98         set mk.mock_post4104;
+99         if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+100        run;
+NOTE: DATA MK.POST4104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST4104.
+NOTE: The data set MK.POST4104 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102        data post4204 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+103        set mk.mock_post4204;
+104        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+105        run;
+NOTE: DATA MK.POST4204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST4204.
+NOTE: The data set MK.POST4204 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+106
+107        data post4304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+108        set mk.mock_post4304;
+109        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+110        run;
+NOTE: DATA MK.POST4304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST4304.
+NOTE: The data set MK.POST4304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+111
+112        data post4304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+113        set mk.mock_post4304;
+114        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+115        run;
+NOTE: DATA MK.POST4304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST4304.
+NOTE: The data set MK.POST4304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+116
+117        data post4304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+118        set mk.mock_post4304;
+119        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+120        run;
+NOTE: DATA MK.POST4304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST4304.
+NOTE: The data set MK.POST4304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+121
+122        data post5204 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+123        set mk.mock_post5204;
+124        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+125        run;
+NOTE: DATA MK.POST5204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST5204.
+NOTE: The data set MK.POST5204 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126
+127        data post5304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+128        set mk.mock_post5304;
+129        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+130        run;
+NOTE: DATA MK.POST5304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST5304.
+NOTE: The data set MK.POST5304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+131
+132        data post5404 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+133        set mk.mock_post5404;
+134        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+135        run;
+NOTE: DATA MK.POST5404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST5404.
+NOTE: The data set MK.POST5404 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+136
+137        data post7204 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+138        set mk.mock_post7204;
+139        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+140        run;
+NOTE: DATA MK.POST7204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST7204.
+NOTE: The data set MK.POST7204 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+141
+142        data post7304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+143        set mk.mock_post7304;
+144        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+145        run;
+NOTE: DATA MK.POST7304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST7304.
+NOTE: The data set MK.POST7304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+146
+147        data post7404 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+148        set mk.mock_post7404;
+149        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+150        run;
+NOTE: DATA MK.POST7404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST7404.
+NOTE: The data set MK.POST7404 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+151
+152        data post8204(keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+153        set mk.mock_post8204;
+154        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+155        run;
+NOTE: DATA MK.POST8204
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST8204.
+NOTE: The data set MK.POST8204 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+156
+157        data post8304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+158        set mk.mock_post8304;
+159        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+160        run;
+NOTE: DATA MK.POST8304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST8304.
+NOTE: The data set MK.POST8304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+161
+162        data post9104 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+163        set mk.mock_post9104;
+164        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+165        run;
+NOTE: DATA MK.POST9104
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST9104.
+NOTE: The data set MK.POST9104 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+166
+167        data post9304 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+168        set mk.mock_post9304;
+169        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+170        run;
+NOTE: DATA MK.POST9304
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST9304.
+NOTE: The data set MK.POST9304 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+171
+172        data post9404 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+173        set mk.mock_post9404;
+174        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+175        run;
+NOTE: DATA MK.POST9404
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST9404.
+NOTE: The data set MK.POST9404 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+176
+177        data post9704 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+178        set mk.mock_post9704;
+179        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+180        run;
+NOTE: DATA MK.POST9704
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST9704.
+NOTE: The data set MK.POST9704 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+181
+182        data post9904 (keep = IDENT_S A6 AGE SEXE SIREN PCS PCS_1 S_BRUT S_BRUT_1 CPFD NBHEUR) ;
+183        set mk.mock_post9904;
+184        if cmiss(of SEXE PCS S_BRUT SIREN) then delete;
+185        run;
+NOTE: DATA MK.POST9904
+
+
+NOTE: There were 12 observations read from the data set MK.MOCK_POST9904.
+NOTE: The data set MK.POST9904 has 11 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+186
+187
+188        /* Append all databases in post04 */
+189
+190        data post04;
+191        set post1104 post2104 post2204 post2304 post2404 post2504 post2604 post3104 post4104 post4204 post4304
+192        post5204 post5304 post5404 post7204 post7304 post7404 post8204 post8304 post9104 post9304 post9404 post9704 post9904;
+193        run;
+NOTE: DATA MK.POST04
+
+
+NOTE: There were 11 observations read from the data set MK.POST1104.
+NOTE: There were 11 observations read from the data set MK.POST2104.
+NOTE: There were 11 observations read from the data set MK.POST2204.
+NOTE: There were 11 observations read from the data set MK.POST2304.
+NOTE: There were 11 observations read from the data set MK.POST2404.
+NOTE: There were 11 observations read from the data set MK.POST2504.
+NOTE: There were 11 observations read from the data set MK.POST2604.
+NOTE: There were 11 observations read from the data set MK.POST3104.
+NOTE: There were 11 observations read from the data set MK.POST4104.
+NOTE: There were 11 observations read from the data set MK.POST4204.
+NOTE: There were 11 observations read from the data set MK.POST4304.
+NOTE: There were 11 observations read from the data set MK.POST5204.
+NOTE: There were 11 observations read from the data set MK.POST5304.
+NOTE: There were 11 observations read from the data set MK.POST5404.
+NOTE: There were 11 observations read from the data set MK.POST7204.
+NOTE: There were 11 observations read from the data set MK.POST7304.
+NOTE: There were 11 observations read from the data set MK.POST7404.
+NOTE: There were 11 observations read from the data set MK.POST8204.
+NOTE: There were 11 observations read from the data set MK.POST8304.
+NOTE: There were 11 observations read from the data set MK.POST9104.
+NOTE: There were 11 observations read from the data set MK.POST9304.
+NOTE: There were 11 observations read from the data set MK.POST9404.
+NOTE: There were 11 observations read from the data set MK.POST9704.
+NOTE: There were 11 observations read from the data set MK.POST9904.
+NOTE: The data set MK.POST04 has 264 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.05 seconds
+  cpu   0.05 seconds
+194
+195
+196
+197        /* Recod categorical variables */
+198        /* gender */
+199
+200        data post04;
+201        set post04;
+202        if SEXE = 1 then HOMME = 1;
+203        else HOMME = 0;
+204        if SEXE = 2 then FEMME = 1;
+205        else FEMME = 0;
+206        run;
+NOTE: DATA MK.POST04
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      202:4   204:4
+
+NOTE: There were 100 observations read from the data set MK.POST04.
+NOTE: The data set MK.POST04 has 100 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+207
+208        /* PCS : manager (cadre) and executive manager (cadre de direction) */
+209
+210        data post04;
+211        set post04;
+212        if PCS=: "3" then CADRE = 1;
+213        else CADRE = 0;
+214        if PCS=: '371' then CADRE_DIR = 1;
+215        else CADRE_DIR = 0;
+216        run;
+NOTE: DATA MK.POST04
+
+
+NOTE: There were 100 observations read from the data set MK.POST04.
+NOTE: The data set MK.POST04 has 100 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+217
+218        /* part time */
+219
+220        data post04;
+221        set post04;
+222        if CPFD = "P" then PARTIEL = 1;
+223        else PARTIEL = 0;
+224        run;
+NOTE: DATA MK.POST04
+
+
+NOTE: There were 100 observations read from the data set MK.POST04.
+NOTE: The data set MK.POST04 has 100 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+225
+226        /* promotion */
+227
+228        /* promotion to executive manager if previously manager */
+229        data post04;
+230        set post04;
+231        if PCS=: '371' & PCS_1 ^=: '23' & PCS_1 ^=: '371' & missing(PCS_1)=0 then PROMOTION_CADRE_DIR = 1;
+232        else PROMOTION_CADRE_DIR = 0;
+233        run;
+NOTE: DATA MK.POST04
+
+
+NOTE: There were 100 observations read from the data set MK.POST04.
+NOTE: The data set MK.POST04 has 100 observations and 17 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+234
+235        /* promotion to manager if previously employee */
+236        data post04;
+237        set post04;
+238        if PCS =: '3' & PCS_1 ^=: '23' & PCS_1 ^=: '3' & PCS_1 ^=: '371' & missing(PCS_1)=0 then PROMOTION_CADRE = 1;
+239        else PROMOTION_CADRE = 0;
+240        run;
+NOTE: DATA MK.POST04
+
+
+NOTE: There were 100 observations read from the data set MK.POST04.
+NOTE: The data set MK.POST04 has 100 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+241
+242
+243        /* SIREN : unique identifier of firm */
+244
+245        proc sql;
+246        create table siren04post as
+247        select distinct SIREN
+248        from post04;
+249        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.SIREN04POST created, with 4 rows and 1 columns.
+NOTE: PROC SQL statement used.
+250
+251        proc sql;
+252        create table siren04ent as
+253        select distinct SIREN
+254        from ent04;
+255        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.SIREN04ENT created, with 4 rows and 1 columns.
+NOTE: PROC SQL statement used.
+256
+257        /* joint entreprises and postes using SIREN */
+258        proc sql;
+259        create table post04merge as select * from siren04ent as x join post04 as y on x.SIREN = y.SIREN;
+260        quit;
+NOTE: PROC SQL 
+
+WARNING: Variable siren already exists on file MK.POST04MERGE.
+NOTE: Table MK.POST04MERGE created, with 100 rows and 18 columns.
+NOTE: PROC SQL statement used.
+261
+262
+263        /* Creation variables */
+264        /* A. Global mean statistics */
+265
+266        proc sql;
+267        create table post04_moy as
+268        select SIREN, mean(S_BRUT) as S_BRUT_MOY, mean(NBHEUR) as NBHEUR_MOY, mean(AGE) as AGE_MOY,
+269        sum(PROMOTION_CADRE) as NBR_PROMOTION_CADRE, sum(PROMOTION_CADRE_DIR) as NBR_PROMOTION_CADRE_DIR,
+270        sum(PARTIEL) as NBR_PARTIEL
+271        from post04merge
+272        group by SIREN;
+273        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.POST04_MOY created, with 4 rows and 7 columns.
+NOTE: PROC SQL statement used.
+274
+275
+276
+277        /* B. Global mean statistics per hierarchy position */
+278
+279        proc sql;
+280        create table cadre04 as
+281        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, NBHEUR, CADRE, PARTIEL, CADRE_DIR
+282        from post04merge
+283        where CADRE=1;
+284        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.CADRE04 created, with 64 rows and 12 columns.
+NOTE: PROC SQL statement used.
+285
+286        proc sql;
+287        create table cadre04 as
+288        select SIREN, mean(S_BRUT) as S_BRUT_MOY_CADRE, mean(NBHEUR) as NBHEUR_MOY_CADRE, mean(AGE) as AGE_MOY_CADRE,
+289        sum(PARTIEL) as NBR_PARTIEL_CADRE
+290        from cadre04
+291        group by SIREN;
+292        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.CADRE04 created, with 4 rows and 5 columns.
+NOTE: PROC SQL statement used.
+293
+294        proc sql;
+295        create table cadredir04 as
+296        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, NBHEUR, CADRE, PARTIEL, CADRE_DIR
+297        from post04merge
+298        where CADRE_DIR=1;
+299        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.CADREDIR04 created, with 28 rows and 12 columns.
+NOTE: PROC SQL statement used.
+300
+301        proc sql;
+302        create table cadredir04 as
+303        select SIREN, mean(S_BRUT) as S_BRUT_MOY_CADRE_DIR, mean(NBHEUR) as NBHEUR_MOY_CADRE_DIR, mean(AGE) as AGE_MOY_CADRE_DIR,
+304        sum(PARTIEL) as NBR_PARTIEL_CADRE_DIR
+305        from cadredir04
+306        group by SIREN;
+307        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.CADREDIR04 created, with 3 rows and 5 columns.
+NOTE: PROC SQL statement used.
+308
+309        /* C. Global mean statistics per gender */
+310
+311        /* Database men */
+312        proc sql;
+313        create table ho04 as
+314        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, CPFD, NBHEUR, HOMME, CADRE, PARTIEL, CADRE_DIR,
+315        PROMOTION_CADRE, PROMOTION_CADRE_DIR
+316        from post04merge
+317        where SEXE='1';
+318        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.HO04 created, with 46 rows and 16 columns.
+NOTE: PROC SQL statement used.
+319
+320        proc sql;
+321        create table ho04 as
+322        select SIREN, mean(S_BRUT) as S_BRUT_MOY_H, mean(NBHEUR) as NBHEUR_MOY_H, mean(AGE) as AGE_MOY_H, sum(HOMME) as NBR_H,
+323        sum(CADRE) as NBR_CADRE_H, sum(PARTIEL) as NBR_PARTIEL_H, sum(CADRE_DIR) as CADRE_DIR_H,
+324        sum(PROMOTION_CADRE) as PROMOTION_H_CADRE, sum(PROMOTION_CADRE_DIR) as PROMOTION_H_CADRE_DIR
+325        from ho04
+326        group by SIREN;
+327        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.HO04 created, with 4 rows and 10 columns.
+NOTE: PROC SQL statement used.
+328
+329        	/* Male hierarchy statistics */
+330
+331        	/* Manager */
+332        proc sql;
+333        create table hocadre04 as
+334        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, CPFD, NBHEUR, HOMME, CADRE, PARTIEL, CADRE_DIR
+335        from post04merge
+336        where SEXE='1' and CADRE=1;
+337        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.HOCADRE04 created, with 37 rows and 14 columns.
+NOTE: PROC SQL statement used.
+338
+339        proc sql;
+340        create table hocadre04 as
+341        select SIREN, mean(S_BRUT) as S_BRUT_MOY_H_CADRE, mean(NBHEUR) as NBHEUR_MOY_H_CADRE, mean(AGE) as AGE_MOY_H_CADRE,
+342        sum(PARTIEL) as NBR_PARTIEL_H_CADRE
+343        from hocadre04
+344        group by SIREN;
+345        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.HOCADRE04 created, with 4 rows and 5 columns.
+NOTE: PROC SQL statement used.
+346
+347        	/* Executive manager */
+348        proc sql;
+349        create table hocadredir04 as
+350        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, CPFD, NBHEUR, HOMME, CADRE, PARTIEL, CADRE_DIR
+351        from post04merge
+352        where SEXE='1' and CADRE_DIR=1;
+353        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.HOCADREDIR04 created, with 19 rows and 14 columns.
+NOTE: PROC SQL statement used.
+354
+355        proc sql;
+356        create table hocadredir04 as
+357        select SIREN, mean(S_BRUT) as S_BRUT_MOY_H_CADRE_DIR, mean(NBHEUR) as NBHEUR_MOY_H_CADRE_DIR, mean(AGE) as AGE_MOY_H_CADRE_DIR,
+358        sum(PARTIEL) as NBR_PARTIEL_H_CADRE_DIR
+359        from hocadredir04
+360        group by SIREN;
+361        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.HOCADREDIR04 created, with 2 rows and 5 columns.
+NOTE: PROC SQL statement used.
+362
+363
+364
+365        /* Database women */
+366        proc sql;
+367        create table fe04 as
+368        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, CPFD, NBHEUR, FEMME, CADRE, PARTIEL, CADRE_DIR,
+369        PROMOTION_CADRE, PROMOTION_CADRE_DIR
+370        from post04merge
+371        where SEXE='2';
+372        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.FE04 created, with 54 rows and 16 columns.
+NOTE: PROC SQL statement used.
+373
+374
+375        proc sql;
+376        create table fe04 as
+377        select SIREN, mean(S_BRUT) as S_BRUT_MOY_F, mean(NBHEUR) as NBHEUR_MOY_F, mean(AGE) as AGE_MOY_F, sum(FEMME) as NBR_F,
+378        sum(CADRE) as NBR_CADRE_F, sum(PARTIEL) as NBR_PARTIEL_F, sum(CADRE_DIR) as CADRE_DIR_F,
+379        sum(PROMOTION_CADRE) as PROMOTION_F_CADRE, sum(PROMOTION_CADRE_DIR) as PROMOTION_F_CADRE_DIR
+380        from fe04
+381        group by SIREN;
+382        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.FE04 created, with 4 rows and 10 columns.
+NOTE: PROC SQL statement used.
+383
+384        	/* Female hierarchy statistics */
+385
+386        	/* Managers */
+387        proc sql;
+388        create table fecadre04 as
+389        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, CPFD, NBHEUR, FEMME, CADRE, PARTIEL, CADRE_DIR
+390        from post04merge
+391        where SEXE='2' and CADRE=1;
+392        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.FECADRE04 created, with 27 rows and 14 columns.
+NOTE: PROC SQL statement used.
+393
+394        proc sql;
+395        create table fecadre04 as
+396        select SIREN, mean(S_BRUT) as S_BRUT_MOY_F_CADRE, mean(NBHEUR) as NBHEUR_MOY_F_CADRE, mean(AGE) as AGE_MOY_F_CADRE,
+397        sum(PARTIEL) as NBR_PARTIEL_F_CADRE
+398        from fecadre04
+399        group by SIREN;
+400        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.FECADRE04 created, with 3 rows and 5 columns.
+NOTE: PROC SQL statement used.
+401
+402        	/* Executive managers */
+403        proc sql;
+404        create table fecadredir04 as
+405        select IDENT_S, AGE, SEXE, SIREN, PCS, PCS_1, S_BRUT, S_BRUT_1, CPFD, NBHEUR, FEMME, CADRE, PARTIEL, CADRE_DIR
+406        from post04merge
+407        where SEXE='2' and CADRE_DIR=1;
+408        quit;
+NOTE: PROC SQL 
+
+NOTE: Table MK.FECADREDIR04 created, with 9 rows and 14 columns.
+NOTE: PROC SQL statement used.
+409
+410        proc sql;
+411        create table fecadredir04 as
+412        select SIREN, mean(S_BRUT) as S_BRUT_MOY_F_CADRE_DIR, mean(NBHEUR) as NBHEUR_MOY_F_CADRE_DIR, mean(AGE) as AGE_MOY_F_CADRE_DIR,
+413        sum(PARTIEL) as NBR_PARTIEL_F_CADRE_DIR
+414        from fecadredir04
+415        group by SIREN;
+416        quit;
+NOTE: PROC SQL 
+
+WARNING: This CREATE TABLE statement recursively references the target table. A consequence of this is a possible data integrity problem.
+NOTE: Table MK.FECADREDIR04 created, with 1 rows and 5 columns.
+NOTE: PROC SQL statement used.
+417
+418
+419
+420        /* Merging databases */
+421        data ent04;
+422        set ent04(keep = A6 APEN EFF_MOY EFF_MOY_1 SIREN TR_CA TR_CA_1 REG_SIEGE DAT_CREA);
+423        CROISS_TAILLE = EFF_MOY - EFF_MOY_1;
+424        CROISS_CA = TR_CA - TR_CA_1 ;
+425        drop EFF_MOY_1 TR_CA_1 ;
+426        RUN;
+NOTE: DATA MK.ENT04
+
+
+NOTE: There were 4 observations read from the data set MK.ENT04.
+NOTE: The data set MK.ENT04 has 4 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+427
+428
+429        proc sort data= post04_moy ;
+430        by SIREN;
+431        RUN;
+NOTE: PROC SORT data=MK.POST04_MOY
+
+NOTE: There were 4 observations read from the data set MK.POST04_MOY.
+NOTE: The data set MK.POST04_MOY has 4 observations and 7 variables.
+NOTE: PROC SORT statement used.
+432
+433        proc sort data= cadre04 ;
+434        by SIREN;
+435        RUN;
+NOTE: PROC SORT data=MK.CADRE04
+
+NOTE: There were 4 observations read from the data set MK.CADRE04.
+NOTE: The data set MK.CADRE04 has 4 observations and 5 variables.
+NOTE: PROC SORT statement used.
+436
+437        proc sort data= cadredir04 ;
+438        by SIREN;
+439        RUN;
+NOTE: PROC SORT data=MK.CADREDIR04
+
+NOTE: There were 3 observations read from the data set MK.CADREDIR04.
+NOTE: The data set MK.CADREDIR04 has 3 observations and 5 variables.
+NOTE: PROC SORT statement used.
+440
+441        proc sort data= ho04 ;
+442        by SIREN;
+443        RUN;
+NOTE: PROC SORT data=MK.HO04
+
+NOTE: There were 4 observations read from the data set MK.HO04.
+NOTE: The data set MK.HO04 has 4 observations and 10 variables.
+NOTE: PROC SORT statement used.
+444
+445        proc sort data= hocadre04 ;
+446        by SIREN;
+447        RUN;
+NOTE: PROC SORT data=MK.HOCADRE04
+
+NOTE: There were 4 observations read from the data set MK.HOCADRE04.
+NOTE: The data set MK.HOCADRE04 has 4 observations and 5 variables.
+NOTE: PROC SORT statement used.
+448
+449        proc sort data= hocadredir04 ;
+450        by SIREN;
+451        RUN;
+NOTE: PROC SORT data=MK.HOCADREDIR04
+
+NOTE: There were 2 observations read from the data set MK.HOCADREDIR04.
+NOTE: The data set MK.HOCADREDIR04 has 2 observations and 5 variables.
+NOTE: PROC SORT statement used.
+452
+453        proc sort data= fe04 ;
+454        by SIREN;
+455        RUN;
+NOTE: PROC SORT data=MK.FE04
+
+NOTE: There were 4 observations read from the data set MK.FE04.
+NOTE: The data set MK.FE04 has 4 observations and 10 variables.
+NOTE: PROC SORT statement used.
+456
+457        proc sort data= fecadre04 ;
+458        by SIREN;
+459        RUN;
+NOTE: PROC SORT data=MK.FECADRE04
+
+NOTE: There were 3 observations read from the data set MK.FECADRE04.
+NOTE: The data set MK.FECADRE04 has 3 observations and 5 variables.
+NOTE: PROC SORT statement used.
+460
+461        proc sort data= fecadredir04 ;
+462        by SIREN;
+463        RUN;
+NOTE: PROC SORT data=MK.FECADREDIR04
+
+NOTE: There were 1 observations read from the data set MK.FECADREDIR04.
+NOTE: The data set MK.FECADREDIR04 has 1 observations and 5 variables.
+NOTE: PROC SORT statement used.
+464
+465        proc sort data= ent04;
+466        by SIREN;
+467        RUN;
+NOTE: PROC SORT data=MK.ENT04
+
+NOTE: There were 4 observations read from the data set MK.ENT04.
+NOTE: The data set MK.ENT04 has 4 observations and 9 variables.
+NOTE: PROC SORT statement used.
+468
+469        data base04;
+470        merge ent04 fe04 ho04 post04_moy cadre04 cadredir04 fecadre04 fecadredir04 hocadre04 hocadredir04 ;
+471        by SIREN;
+472        RUN;
+NOTE: DATA MK.BASE04
+
+
+NOTE: There were 4 observations read from the data set MK.ENT04.
+NOTE: There were 4 observations read from the data set MK.FE04.
+NOTE: There were 4 observations read from the data set MK.HO04.
+NOTE: There were 4 observations read from the data set MK.POST04_MOY.
+NOTE: There were 4 observations read from the data set MK.CADRE04.
+NOTE: There were 3 observations read from the data set MK.CADREDIR04.
+NOTE: There were 3 observations read from the data set MK.FECADRE04.
+NOTE: There were 1 observations read from the data set MK.FECADREDIR04.
+NOTE: There were 4 observations read from the data set MK.HOCADRE04.
+NOTE: There were 2 observations read from the data set MK.HOCADREDIR04.
+NOTE: The data set MK.BASE04 has 4 observations and 57 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+473
+474
+475        /* Export database */
+476
+477        PROC EXPORT data=base04
+478        outfile= "./base04.csv"
+479        dbms=csv
+480        replace;
+481        run;
+NOTE: PROC EXPORT data=MK.BASE04 outfile=./base04.csv
+
+4 records created in ./base04.csv from MK.BASE04.
+NOTE: "./base04.csv" file was successfully created.
